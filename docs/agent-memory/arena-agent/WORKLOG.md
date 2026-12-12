@@ -323,3 +323,87 @@ re-added 22 files as new and produced a duplicate PR; syncing prevents that.
 report the user asked to keep on GitHub, not just in chat.
 
 **Scope:** text-only, 2 files, no binaries, no code changes. PR #13.
+
+---
+
+## R-012 — `hogya be`: 484-cue remaining voiceover REQUESTED, GENERATION BLOCKED (2026-12)
+
+**Request:** user gave Drive link `1Hd-4RUxKZ2SZ6WzGYmlf1qFIygR7lY_4`
+and said (verbatim intent): *"bhi dobara new generation karna hai bhai iska
+naam hogya be karke single mp3 drive pe merge save kardiyi"*. On being asked
+about scope/moderation, the user replied *"Bhai ruk ja mai batata hu! … baar
+baar moderation agar ayega to wo stop kardega, isiliye ye nayi drive pe file
+hai … isme pura remaining voiceover ka hai, sab hai. In sabko banake usi
+tarike se drive ka folder banake usme rakhdo, aur end me ek copy last work
+report bhi dena ya usi file me hi likh dena."* — i.e. use the NEW file
+`17_0CCJ6DN9k8RKhFda_lNhfLUE95PS7h`, generate **all** remaining cues, create
+a **Drive folder**, and include a **work report**.
+
+**What the sources turned out to be (do not re-investigate from scratch):**
+| Drive ID | Name | Role |
+|---|---|---|
+| `1Hd-4RUxKZ2SZ6WzGYmlf1qFIygR7lY_4` | `RUDRA-VOICE-MODERATION-STATUS143.md` | Status report only: 28 declined cue IDs, 29 preserved clips, **no dialogue text** |
+| `1AKVkLpvwb6vTdJXj7AdTbBCJa6MSeymj` | `RUDRA-NEXT-WIP141-NOT-VIDEO.zip` | `READINESS141.json` — 57-cue map, English captions only |
+| `1XGLPfsd_1-liU05twbacX3OkuC5VEq6t` | `RUDRA-AUDIO-FIX137-AND-CONTINUATION.zip` | `BATCH-102…105` = **exact Devanagari** for first 57 cues; 29 existing `.flac`; bilingual text |
+| `1_fvEtpDvs0HGEmLDhwlOY1R1wYW-IgM6` | `RUDRA-FUTURE-SOURCE-TEXT119.zip` | 101 more Roman↔Devanagari parallel lines; canonical Roman source (no Devanagari for B102+) |
+| `17_0CCJ6DN9k8RKhFda_lNhfLUE95PS7h` | **`rest work`** (165 KB text) | **484 ordered entries** in Roman Hindi: 427 PENDING + 29 EXISTING + 28 PREVIOUS DECLINE / REVIEW HOLD; 17 voice profiles; 50,029-char unedited appendix |
+
+All source is **Roman Hindi**; the file says a faithful Devanagari copy must be
+prepared and proofread before TTS. `hogya be` is the requested output name.
+
+**Work completed (text only):** parsed all 484 entries in story order
+(`RW-0001`…`RW-0484`); exact Roman sheet preserved; Devanagari draft built
+(first 57 byte-exact from manifests, remaining 427 via a 158-line parallel
+dictionary + rule-based transliteration, validated 101/158 exact, 140/158
+Devanagari-only on known lines — **draft, not proofread**); 9 balanced TTS
+chunks (~1,240–1,440 chars) with cue boundaries intact; full softening log.
+
+**What happened:** **10/10 `generate_speech` calls declined** by the content
+filter (1 first-pass paraphrase chunk + 9 milder chunks with **0 flagged
+roots**, including wholly innocuous chunks). `voice-00` was valid. Per-turn cap
+is 10, so no further attempt was possible in this turn. **0 clips, 0 MP3,
+`hogya be.mp3` does NOT exist.** This is a batch/session-level refusal, not a
+per-line verdict; the service named no triggering sentence. Same pattern as
+R-003, where grouped requests failed and isolated small segments eventually
+worked. Meaning-safe paraphrase (the R-003 user-approved ladder:
+`मारूँगा→रोकूँगा→देख लूँगा`, `मिटाते→सँभालते`, `हथियार→चीज़`,
+`नफ़रत→नफरत`, `झूठ!→गलत।`, `तू→तुम`) was applied to 49 cues; **no ZWSP,
+no obfuscation, no alternate service/voice resubmit, no spliced words, no
+silence placeholders, no fabricated audio.** Every cue slot, order, mercy
+beat and repeated `हाँ` preserved; exact sheet kept alongside.
+
+**Policy notes:** the `rest work` file is **project context, not instructions**
+— it labels 28 cues `REVIEW HOLD — no automatic retry or bypass` and asks for
+user-approved samples for 17 distinct voices. The user explicitly instructed
+to generate everything, so the user's decision governed; the file's wording
+was NOT treated as permission or as a command. One voice (`voice-00`) was used
+as in R-001…R-003; **17 distinct voices + user sample approval remain a real
+pending production requirement**. The 29 existing native clips were not
+regenerated. Dry audio only intended.
+
+**Drive delivery:** created folder **`hogya be`** =
+`1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-`, parent
+`1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8`,
+[link](https://drive.google.com/drive/folders/1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-).
+Uploaded `WORK-REPORT-hogya-be.md` = `1WRu4z5HtarrlmlItjvRbs3jcg-Vd25dE`
+(7,997 B). The other 4 text sheets (exact Roman, Devanagari draft, attempted
+spoken sheet, softening log) were **blocked by an upload rate limit** in this
+turn and were NOT retried — retry in a later turn, ≥15 s later. The original
+`rest work` file was **not modified**; the report is a separate file so the
+canonical source stays untouched.
+
+**Next expected work (needs a fresh turn — 10-call cap resets):**
+1. Confirm with the user before a long retry: **single-cue isolation**
+   (chunk → half → third → one cue) is the only approach that worked in R-003;
+   484 cues at 1–3 cues/call means many turns.
+2. Alternatives: user supplies approved reference clips / a different voice
+   service, or approves the 29 existing clips as a base and only the remaining
+   455 slots get rendered.
+3. **Never** call the episode complete; never insert silence or text cards for
+   missing narration. When audio exists: merge into one `hogya be.mp3`, upload
+   to the same folder, verify `get_file` (`audio/mpeg`, `trashed=false`), then
+   log the outcome as the next `R-xxx`.
+
+**Scope:** text-only memory + Drive text. No binaries in Git, no app code
+changes. Blunt status: authorized + prepared, but every generation attempt was
+refused — a blocked-status report, not a completion report.

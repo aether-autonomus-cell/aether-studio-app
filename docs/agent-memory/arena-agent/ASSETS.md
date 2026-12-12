@@ -17,6 +17,24 @@ Status column below was verified in the R-006 turn (2026-12).
 All three were rendered with `voice_id="voice-00"` (later R-003 calls also
 passed `language="hi"`). Requested bitrate 192k, encoder reported 160 kb/s.
 
+## ⛔ R-012 — `hogya be` (BLOCKED, no audio yet)
+
+| Item | Value |
+|---|---|
+| Requested | regenerate ALL remaining EP3 voiceover (484 cues) → **one MP3** named `hogya be`, saved in a **Drive folder** |
+| Canonical source | Drive `rest work` · `17_0CCJ6DN9k8RKhFda_lNhfLUE95PS7h` · 164,925 B · parent `1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8` |
+| Supporting sources | `1Hd-4RUxKZ2SZ6WzGYmlf1qFIygR7lY_4` (status143 report), `1AKVkLpvwb6vTdJXj7AdTbBCJa6MSeymj` (WIP141 zip), `1XGLPfsd_1-liU05twbacX3OkuC5VEq6t` (AUDIO-FIX137 zip: exact Devanagari for first 57 + 29 `.flac`), `1_fvEtpDvs0HGEmLDhwlOY1R1wYW-IgM6` (SOURCE-TEXT119 zip) |
+| **Drive folder** | `hogya be` · `1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-` · [link](https://drive.google.com/drive/folders/1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-) · parent `1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8` |
+| **Work report** | `WORK-REPORT-hogya-be.md` · `1WRu4z5HtarrlmlItjvRbs3jcg-Vd25dE` · 7,997 B · `text/markdown` |
+| NOT uploaded (rate-limited) | `cue-sheet-484-exact-roman-source.txt`, `cue-sheet-484-devanagari-draft.txt`, `cue-sheet-484-spoken-attempted.txt`, `softening-log.txt` — retry in a later turn |
+| **Audio** | **NONE. 0 clips, 0 MP3.** 10/10 `generate_speech` calls declined by content filter |
+| Voice | `voice-00` (single); source requests 17 distinct voices + user sample approval — **still pending** |
+| Prepared locally | `artifacts/hogya_be/` (gitignored scratch): exact Roman sheet, 484-cue Devanagari draft, attempted spoken sheet, softening log, 9 TTS chunks, transliteration scripts |
+| Next step | fresh turn → single-cue isolation retry; see `WORKLOG.md` R-012 |
+
+**Do not** treat this folder as a completed delivery. The `rest work` source
+file was left untouched.
+
 ## Drive source inputs (same folder `1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8`)
 
 | File | ID | Size | Notes |

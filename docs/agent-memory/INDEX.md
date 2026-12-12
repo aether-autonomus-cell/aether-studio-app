@@ -38,10 +38,19 @@ pinned items hote hain, aur wo sabse upar priority rakhte hain.
   folder banega, `R-xxx` me log hoga, aur progress report bhi GitHub pe jayegi.
   Warning: uske screenshots me `357 files were not saved` tha — isliye poora
   dump ka intezaar na karke chhota text checkpoint lena behtar hai.
+- **⛔ ACTIVE BLOCKER — `hogya be` (R-012):** user ne 484-cue remaining
+  voiceover ka **single MP3** manga, Drive folder ke saath. Poora 484-cue
+  exact/Devanagari/attempted text taiyar hai, par **10/10 TTS calls content
+  filter ne decline ki** → **0 audio, `hogya be.mp3` abhi hai hi nahi**.
+  Drive folder `1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-` me `WORK-REPORT-hogya-be.md`
+  hai; baaki 4 sheets upload rate-limit se ruk gayi (agle turn me retry).
+  Poora source chain + next steps → `arena-agent/WORKLOG.md` **R-012** aur
+  `arena-agent/ASSETS.md`. Agla turn shuru karte hi **ye entry sabse pehle**
+  padho — "complete" mat samajhna.
 - **Workspace:** `git status` clean, **sirf text** — `docs/agent-memory/`
-  (22 tracked files, ~164 KB). 56 MB ignored `artifacts/` scratch ek workspace
-  reset me apne aap chala gaya; finals Drive pe hain (`ASSETS.md`). Cap se bahut
-  door. Pehla real recovery test `R-011` me PASS hua.
+  (22 tracked files, ~164 KB). Bulky prepared text gitignored
+  `artifacts/hogya_be/` me hai (scratch, durable nahi). Pehla real recovery
+  test `R-011` me PASS hua.
 
 ---
 
