@@ -278,3 +278,48 @@ hashes; mention a merge commit only as history ("PR #10 landed on 2026-12-12"),
 never as "current HEAD".
 
 **Scope:** text-only, 3 files, no binaries, no code changes. PR #12.
+
+---
+
+## R-011 — FIRST REAL RECOVERY TEST: workspace reset, memory survived (2026-12)
+
+**Request in this turn:** "To isko ab merge kardo bhai!" — the user believed
+something still needed merging.
+
+**What fresh `git fetch` actually revealed:** all of PR #10, #11 and #12 were
+already `MERGED`; `origin/main` = `f6094fc`; no open PRs; memory present on
+`main`. But **the local workspace had been reset**: local HEAD was back at the
+base commit `88d2c6a`, the three memory commits were no longer on the local
+branch, upstream tracking was gone, `AGENTS.md` showed as modified and
+`docs/agent-memory/` as **untracked**. The 56 MB ignored `artifacts/` folder was
+also gone.
+
+**Why this matters:** this is precisely the failure the user built the system
+for — *"kal ko tumhari workspace me kuch gadbad ho jaye to waha safe ho aur tum
+fetch kar pao"*. GitHub `main` and `origin/arena/...` still had every commit.
+
+**Recovery performed (following `../RESTORE.md`):**
+1. Exported `docs/agent-memory/` + `AGENTS.md` from `origin/main` and compared
+   with the working tree: **all 22 files + AGENTS.md byte-identical** — nothing
+   lost, nothing corrupted.
+2. `git reset --hard origin/arena/d24a37ca-aether-studio-app` → local branch
+   back to `1a0de27` (the branch's own remote head; content identical to main).
+3. Restored upstream tracking to `origin/arena/d24a37ca-aether-studio-app`.
+4. Verified: `git status --short` empty, 22 memory files tracked, local ==
+   remote, `git cat-file -e origin/main:docs/agent-memory/INDEX.md` → OK.
+
+**Honest notes (do not overclaim):**
+- The files themselves were still present as *untracked* files, so no byte-level
+  re-download from GitHub was needed. What was actually lost and recovered from
+  GitHub was the **git history / branch pointer / upstream state**.
+- The binaries were never expected locally: all three MP3s live on Drive, and
+  their IDs are in `ASSETS.md`. The vanished `artifacts/` was scratch by design.
+- Side effect the user actually wanted: the workspace is now **literally
+  text-only** — no bulky scratch at all.
+
+**Result:** **PASS.** A future commit from this branch would otherwise have
+re-added 22 files as new and produced a duplicate PR; syncing prevents that.
+`INDEX.md` current status updated accordingly. This entry is the progress
+report the user asked to keep on GitHub, not just in chat.
+
+**Scope:** text-only, 2 files, no binaries, no code changes. PR #13.
