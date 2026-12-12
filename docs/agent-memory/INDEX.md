@@ -24,10 +24,10 @@ pinned items hote hain, aur wo sabse upar priority rakhte hain.
 
 ## Abhi kya ho raha hai (rough idea / current status)
 
-- Memory tree `docs/agent-memory/` me hai. Ye change **PR #10** ke through
-  `main` (default branch) pe jaa raha hai. Verify karne ka tarika:
-  `git log --oneline -1 origin/main` — agar `88d2c6a` dikhe to merge abhi baki
-  hai; merge ke baad naya clone apne aap ye tree payega.
+- Memory tree `docs/agent-memory/` me hai aur **PR #10 merge ho chuka hai**
+  (2026-12-12, merge commit `49ebe70`). Ab ye `main` (default branch) pe hai —
+  koi bhi naya clone apne aap isse payega. Verify:
+  `git log --oneline -1 origin/main` → `49ebe70` (purana `88d2c6a` nahi).
 - **3 audio deliverables complete**, teeno Drive pe; exact cue sheets
   `arena-agent/sources/` me permanently text ke roop me hain:
   15-cue Rudra, 67-cue `Rudra and malakor fix voiceover.mp3`, 191-cue

@@ -224,4 +224,34 @@ not deleted.
 
 **Merge:** the user explicitly approved merging in this turn; PR #10 is the
 vehicle that lands this tree on `main`. Verify afterwards with
-`git log --oneline -1 origin/main` (should no longer be `88d2c6a`).
+`git log --oneline -1 origin/main` (should no longer be `88d2c6a`). See R-009
+for the confirmed outcome.
+
+---
+
+## R-009 — Merge confirmed, memory now on `main` (2026-12)
+
+**Done:** after the clean R-008 commit (`74658bf`) was pushed, all four PR
+checks passed again (Python Worker & Waterfall Tests, Typecheck/Lint/Unit/
+Contract/Build, Vercel, Vercel Preview Comments). Then
+`gh pr merge 10 --merge` succeeded.
+
+**Verified result:**
+- PR #10 → `MERGED`, `mergedAt=2026-12-12T11:13:10Z`.
+- `origin/main` = `49ebe70` (merge commit) → `74658bf` → `7435160` →
+  `88d2c6a`. The old base `88d2c6a` is no longer the tip.
+- Confirmed present on `origin/main`: `INDEX.md`, `IMPORTANT.md`, `README.md`,
+  `RESTORE.md`, `_template/README.md`, `arena-agent/README.md`,
+  `arena-agent/WORKLOG.md`, `arena-agent/sources/cue-sheet-191-exact.txt`.
+- Root `AGENTS.md` on `main` points at `docs/agent-memory/INDEX.md`.
+- `INDEX.md` "current status" updated with the merge commit hash.
+- Workspace `git status -sb` clean; `docs/agent-memory/` = 160 KB text; the
+  56 MB ignored `artifacts/` left untouched per "keep everything".
+
+**Why this entry exists:** the user's standing rule is that progress reports
+also go back to GitHub. Logging the *outcome* (not just the intent in R-008)
+means a future agent never reads a stale "merge pending" state.
+
+**Next expected work:** the user will supply the other agent's handoff. Then
+create `docs/agent-memory/purana-agent/` from `_template/`, register it in
+`INDEX.md`, log `R-010`, and put the progress report on GitHub too.
