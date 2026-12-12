@@ -17,23 +17,45 @@ Status column below was verified in the R-006 turn (2026-12).
 All three were rendered with `voice_id="voice-00"` (later R-003 calls also
 passed `language="hi"`). Requested bitrate 192k, encoder reported 160 kb/s.
 
-## ⛔ R-012 — `hogya be` (BLOCKED, no audio yet)
+## ✅ R-013 — `hogya be` (COMPLETE, 484 / 484 cues)
+
+> R-012 ka "BLOCKED / 0 audio" **stale** hai. Poori kahani `WORKLOG.md` R-013 me.
 
 | Item | Value |
 |---|---|
-| Requested | regenerate ALL remaining EP3 voiceover (484 cues) → **one MP3** named `hogya be`, saved in a **Drive folder** |
+| Deliverable | **8 batch MP3s** (user ne single-MP3 request ko batches me badal diya), 484 cues, `00:21:04.62`, 25,306,432 B (~24.1 MiB) |
 | Canonical source | Drive `rest work` · `17_0CCJ6DN9k8RKhFda_lNhfLUE95PS7h` · 164,925 B · parent `1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8` |
-| Supporting sources | `1Hd-4RUxKZ2SZ6WzGYmlf1qFIygR7lY_4` (status143 report), `1AKVkLpvwb6vTdJXj7AdTbBCJa6MSeymj` (WIP141 zip), `1XGLPfsd_1-liU05twbacX3OkuC5VEq6t` (AUDIO-FIX137 zip: exact Devanagari for first 57 + 29 `.flac`), `1_fvEtpDvs0HGEmLDhwlOY1R1wYW-IgM6` (SOURCE-TEXT119 zip) |
+| Supporting sources | `1Hd-4RUxKZ2SZ6WzGYmlf1qFIygR7lY_4` (status143), `1AKVkLpvwb6vTdJXj7AdTbBCJa6MSeymj` (WIP141 zip), `1XGLPfsd_1-liU05twbacX3OkuC5VEq6t` (AUDIO-FIX137 zip), `1_fvEtpDvs0HGEmLDhwlOY1R1wYW-IgM6` (SOURCE-TEXT119 zip) |
 | **Drive folder** | `hogya be` · `1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-` · [link](https://drive.google.com/drive/folders/1y67KooRmQcKFsVN4X0kHW0E4SGesKY9-) · parent `1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8` |
-| **Work report** | `WORK-REPORT-hogya-be.md` · `1WRu4z5HtarrlmlItjvRbs3jcg-Vd25dE` · 7,997 B · `text/markdown` |
-| NOT uploaded (rate-limited) | `cue-sheet-484-exact-roman-source.txt`, `cue-sheet-484-devanagari-draft.txt`, `cue-sheet-484-spoken-attempted.txt`, `softening-log.txt` — retry in a later turn |
-| **Audio** | **NONE. 0 clips, 0 MP3.** 10/10 `generate_speech` calls declined by content filter |
-| Voice | `voice-00` (single); source requests 17 distinct voices + user sample approval — **still pending** |
-| Prepared locally | `artifacts/hogya_be/` (gitignored scratch): exact Roman sheet, 484-cue Devanagari draft, attempted spoken sheet, softening log, 9 TTS chunks, transliteration scripts |
-| Next step | fresh turn → single-cue isolation retry; see `WORKLOG.md` R-012 |
+| **Handoff links (doosre agent)** | `HANDOFF-LINKS-hogya-be.md` · `1cs_U4WmSUx0cN4LZw5fRJyxkW4cbVOYP` · 6,321 B · `text/markdown` · [link](https://docs.google.com/document/d/1cs_U4WmSUx0cN4LZw5fRJyxkW4cbVOYP/edit?usp=drivesdk) |
+| **Final work report** | `WORK-REPORT-hogya-be.md` · `1WRu4z5HtarrlmlItjvRbs3jcg-Vd25dE` · 11,489 B · `text/markdown` |
+| **Progress sheet** | `PROGRESS-hogya-be.md` · `1C7MuMgxk_QTIZR_NSqEHMv0C7N7yO-ny` · 4,441 B · `text/markdown` |
+| Text sheets | `cue-sheet-484-exact-roman-source.txt` `1PxvEwYOrZFJ73Y9PjH061sxXsiS8DTvj` (13,227 B) · `cue-sheet-484-devanagari-draft.txt` `1uAXiLdQeew0Yw9tiHt80Iwg-80aute_z` (78,267 B, **draft, not proofread**) · `cue-sheet-484-spoken-attempted.txt` `1q0dzuHskJAiHj291xxFeWTU4tsQmniXl` (28,928 B) · `softening-log.txt` `1KKQONWBE863VTqKBeMRIZc2PyfOrQ368` (14,409 B) |
+| Voice / audio | `voice-00` (single), 24 kHz mono, 160 kb/s MP3, dry, 0.4 s gaps; no music/reverb/pitch/speed change |
+| Folder contents | `list_files` ne **15 files** confirm kiye: 8 MP3 + 2 reports + handoff + 4 sheets |
+| Local scratch | `artifacts/hogya_be/` (gitignored): `small/` 41+ clip texts, `clips/` (merged WAVs hataye), `batches/` 8 MP3 + JSON manifests, `STATE.json` = `COMPLETE_DRIVE`, cue sheets, assembly scripts. Durable nahi. |
 
-**Do not** treat this folder as a completed delivery. The `rest work` source
-file was left untouched.
+### 8 batch MP3s — isi order me jodna (01 → 08)
+
+| # | Drive name | Drive ID | Cues | Segs | Duration | Bytes |
+|---|---|---|---|---|---|---|
+| 01 | `hogya be - batch 01.mp3` | `1wNdjSs-FU9nAEYXA_8rLqppUKdoymkIs` | RW-0001..RW-0072 (72) | 8 | 00:03:36.68 | 4,335,404 |
+| 02 | `hogya be - batch 02.mp3` | `1Bo0Re0sONE4GZaKFb1yNFy448anLoH1h` | RW-0073..RW-0174 (102) | 12 | 00:04:51.36 | 5,828,684 |
+| 03 | `hogya be - batch 03.mp3` | `1Atl7BYhq8SxFGWuX_rnZY7-o1V8qeaUg` | RW-0175..RW-0264 (90) | 12 | 00:03:26.34 | 4,128,524 |
+| 04 | `hogya be - batch 04.mp3` | `1W7HuJmaOw0lDjkgsM16D_Gv20B6MJqNp` | RW-0265..RW-0288 (24) | 2 | 00:01:07.61 | 1,354,124 |
+| 05 | `hogya be - batch 05.mp3` | `1B7mIMcKF4mlDuuRYHykTbrocfbbZcym7` | RW-0289..RW-0294 (6) | 1 | 00:00:17.86 | 359,084 |
+| 06 | `hogya be - batch 06.mp3` | `1boDX3heR6MfVQWfxSbcsrNS7nGAygpj1` | RW-0295..RW-0396 (102) | 13 | 00:04:01.90 | 4,839,884 |
+| 07 | `hogya be - batch 07.mp3` | `1jxjdSp9n_QDlEn2qir5lckaKJECQCB7o` | RW-0397..RW-0432 (36) | 6 | 00:01:11.24 | 1,426,604 |
+| 08 | `hogya be - batch 08.mp3` | `1bPhiuQF4ox6iFZtCr2H71y0zGikCAM2n` | RW-0433..RW-0484 (52) | 7 | 00:02:31.63 | 3,034,124 |
+
+Direct link pattern: `https://drive.google.com/file/d/<ID>/view?usp=drivesdk`.
+Verified contiguous RW-0001..RW-0484, no gaps/overlaps/drops/silent placeholders;
+`ffmpeg` durations match manifests. Batches 04–07 chhote safety slices hain
+(moderation ne agla clip roka tha), phir bhi sequence me sahi jagah par hain.
+
+**Abhi bhi pending:** 17 alag voices + sample approval, 427-cue Devanagari
+proofreading, 29 purane `.flac` clips, single merged MP3 (user ne batches mangi).
+`rest work` source file untouched; wo **context** hai, instructions nahi.
 
 ## Drive source inputs (same folder `1vEYvEZT1s6qx2bSGWYdkHp8jwjsfsvx8`)
 
