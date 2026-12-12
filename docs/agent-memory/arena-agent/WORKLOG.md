@@ -166,3 +166,62 @@ files.
 hai!" applied to the audio deliverables (R-001…R-003). The user has now
 explicitly asked for GitHub-backed memory, so from R-006 onward GitHub is used
 **for these small text files only** — never for audio, WAVs, clips or datasets.
+
+---
+
+## R-007 — PR #10 opened (2026-12)
+
+**Request:** "Please open a pull request for the changes on this branch."
+
+**Done:** `gh pr create --base main --head arena/d24a37ca-aether-studio-app`
+with a body covering the what/why/scope/verification of R-006. Result: PR
+[#10](https://github.com/aether-autonomus-cell/aether-studio-app/pull/10),
+13 files, +1,830 / −0, `mergeable=MERGEABLE`. All four checks passed:
+Typecheck/Lint/Unit-Contract/Build, Python Worker & Waterfall Tests, Vercel,
+Vercel Preview Comments.
+
+**Important state (corrected twice in chat):** the user assumed the folder had
+already landed on `main`. Fresh `git fetch` confirmed `origin/main` was still
+`88d2c6a` and `origin/main:docs/arena-agent-memory/README.md` did **not** exist
+— the tree was only on this branch, in an OPEN PR. Do not claim memory is on
+the default branch until a merge is verified with `git log -1 origin/main`.
+
+---
+
+## R-008 — Clean per-agent structure + "yaad rakhna hai" rule, then merge
+
+**Request (verbatim intent):** don't merge the existing shape as-is — make it
+*clean* so that from now on, whenever the user says "ye yaad rakhna hai, imp
+hai, long-lasting hai" or "ise GitHub pe safe rakhlo taaki tumhari workspace
+kal ko gadbad ho jaye to waha safe ho aur tum fetch kar pao", the agent knows
+exactly what to do. Also: one new folder per agent, and even though the agent
+knows what is in its own folder, **everything about everything must be written
+down there**. Then merge.
+
+**Done:** restructured `docs/arena-agent-memory/` →
+`docs/agent-memory/arena-agent/` (git renames, content preserved) and added a
+shared top level:
+
+- `README.md` — master protocol: the loop, the **same-turn persistence rule**,
+  storage model, per-agent structure, honest limits.
+- `INDEX.md` — single direction/map: agent registry (`arena-agent` active,
+  `purana-agent` waiting), "abhi kya ho raha hai", "kahan kya milega", rules.
+- `IMPORTANT.md` — pinned `P-xxx` register with `P-001` = the user's own words
+  about this system; verbatim capture, never delete, supersede with reason.
+- `RESTORE.md` — exact `git clone` / `git fetch` / `get_file` recovery steps.
+- `_template/` — blank `README/WORKLOG/CONSTRAINTS/ASSETS/IMPORTANT` skeleton
+  so a new agent folder is one copy away.
+- `arena-agent/README.md` rewritten as a **complete self-describing inventory**
+  of all 13 files; `arena-agent/IMPORTANT.md` added as a local pinned index.
+- Root `AGENTS.md` pointer updated to `docs/agent-memory/INDEX.md`.
+
+**Decisions:** one stable folder per **agent** (never per task/turn — 10,000
+file cap); pinned items outrank older `R-xxx` entries; "safe rakhlo" means
+commit + push **in the same turn**, not end-of-turn batching; binaries still
+never enter Git (Drive bytes, GitHub full address); no secrets in the repo.
+User's "keep everything" preference kept — the 56 MB ignored `artifacts/` was
+not deleted.
+
+**Merge:** the user explicitly approved merging in this turn; PR #10 is the
+vehicle that lands this tree on `main`. Verify afterwards with
+`git log --oneline -1 origin/main` (should no longer be `88d2c6a`).

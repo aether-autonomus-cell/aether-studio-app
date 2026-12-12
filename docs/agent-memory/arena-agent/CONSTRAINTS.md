@@ -48,7 +48,8 @@ no pitch or speed change was honored for all later blocks too.
 That instruction applied to the **audio deliverables** (R-001…R-003): no
 `public/audio/`, no tracked clips, no commits of media. From R-006 the user has
 explicitly reversed it **for memory text only**. So: small tracked `.md`/`.txt`
-under `docs/arena-agent-memory/` are allowed and expected; **no MP3, WAV, clip,
+under `docs/agent-memory/` (R-008 ke baad; R-006 me ye
+`docs/arena-agent-memory/` tha) are allowed and expected; **no MP3, WAV, clip,
 ZIP or dataset ever goes into Git**. `public/audio/` and
 `scripts/assemble_rudra_vo.py` were moved out earlier — do not recreate them.
 
@@ -96,3 +97,41 @@ repeat R-003's generation automatically without a new user request.
   stdlib `wave` works. `python3 -m pip install --user --break-system-packages
   --quiet imageio-ffmpeg` was used for MP3 encoding; `~/.local` is excluded
   from snapshots, so re-verify the import in each new sandbox.
+
+---
+
+## NEW standing instruction (R-008, 2026-12): "yaad rakhna hai / safe rakhlo"
+
+User's words (cleaned up, meaning exact):
+
+> "aise nahi, ek clean banake ... usme tum ab se jo bhi kaam ham aapse
+> karayenge aur bolu ki ise yaad rakhna hai, imp hai, ye work long lasting
+> hai ... aur agar bolun ki haan ye GitHub pe safe rakhlo, taaki tumhari
+> workspace kal ko galti se kuch gadbad ho jaye to waha safe ho aur tum fetch
+> kar pao! Aur har agent ke liye new folder sahi idea hai — jaise hi tum apna
+> folder kholo usme kya hai ye tumhe pata hi hai, par still waha pe likha ho
+> har chij ka sab kuch. Aise banake merge kar de bhai!"
+
+**Binding rules derived from it (not optional):**
+
+1. Any equivalent of *"ye yaad rakhna hai / imp hai / long-lasting hai /
+   GitHub pe safe rakhlo / kabhi mat bhulna"* ⇒ add a `P-xxx` entry to
+   `../../IMPORTANT.md` **and `git commit` + `git push` in the SAME TURN**.
+   Never defer to end-of-turn batching; the point is surviving a workspace loss.
+2. Capture the user's **verbatim** words, why it matters, exactly what was saved
+   (paths, Drive IDs, links), where it lives, and how to fetch it back.
+3. Never store a binary for this — store the full Drive address. Never delete or
+   overwrite a `P-xxx`; mark `SUPERSEDED by P-xxx (reason)`.
+4. Read `IMPORTANT.md` **before** this worklog every turn. A pinned item beats
+   an older `R-xxx`.
+5. **One folder per agent**, stable name. Each folder must be fully
+   self-describing: a written inventory of every file, even if the agent
+   already knows its contents. Never one folder per task/turn/session.
+6. A single direction/map (`../../INDEX.md`) so no agent wanders around GitHub.
+   Binaries → Drive; GitHub → text + pointers. No secrets in the repo.
+7. The user approved **merging** the memory change into `main` in R-008.
+
+**Scope note (updated):** "GitHub me kuch nahi karna hai!" (R-001…R-003) was
+about audio. From R-006 and especially R-008 onward, GitHub is explicitly the
+home for small tracked text memory — and still never for audio, images, WAVs,
+clips, ZIPs or datasets.
