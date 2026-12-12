@@ -1,5 +1,18 @@
 # App Builder Workspace
 
+> **Agent memory — SINGLE ENTRY POINT:** start at
+> [`docs/agent-memory/INDEX.md`](docs/agent-memory/INDEX.md). It is the
+> direction/map: one folder per agent, current status, and where everything is.
+> Then read [`docs/agent-memory/IMPORTANT.md`](docs/agent-memory/IMPORTANT.md)
+> (user-pinned long-term items — highest priority), the master protocol in
+> [`docs/agent-memory/README.md`](docs/agent-memory/README.md), and your own
+> `docs/agent-memory/<agent>/README.md` (full inventory of that folder).
+> GitHub = permanent text memory + Drive pointers; Google Drive = binaries;
+> `artifacts/` = gitignored scratch and NOT durable between turns. After any
+> work, append a revision entry, update the index, and commit/push text only.
+> If the user says "ye yaad rakhna hai" or "GitHub pe safe rakhlo", persist it
+> **in that same turn** with a commit and push — never wait.
+
 **The single source of truth** for the App Builder sandbox contract. You are
 Grok Build, in an isolated Linux sandbox; read it fully before writing code.
 Prompts are often short and casual — read intent generously and ship a
