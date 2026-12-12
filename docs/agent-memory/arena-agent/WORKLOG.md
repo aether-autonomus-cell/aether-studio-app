@@ -254,4 +254,27 @@ means a future agent never reads a stale "merge pending" state.
 
 **Next expected work:** the user will supply the other agent's handoff. Then
 create `docs/agent-memory/purana-agent/` from `_template/`, register it in
-`INDEX.md`, log `R-010`, and put the progress report on GitHub too.
+`INDEX.md`, log the next `R-xxx`, and put the progress report on GitHub too.
+
+---
+
+## R-010 — Fix self-staling verification, encode the lesson (2026-12)
+
+**Problem I created myself:** R-009 / `INDEX.md` said *"verify with
+`git log --oneline -1 origin/main` → `49ebe70`"*. Minutes later PR #11 was
+merged, so `origin/main` became `be921c9` and the instruction was already
+stale. Writing a current HEAD hash into permanent memory is self-defeating —
+every subsequent commit invalidates it.
+
+**Fix:** replaced it with a hash-free existence check
+`git cat-file -e origin/main:docs/agent-memory/INDEX.md && echo OK`, added the
+same timeless check to `RESTORE.md` Case A, and wrote the rule into
+`../README.md` §5: **never hardcode a current HEAD hash; verify by file
+existence.**
+
+**Lesson (keep this):** verification instructions in memory must be true at
+*any* future commit. Prefer `git cat-file -e <ref>:<path>` over `git log -1`
+hashes; mention a merge commit only as history ("PR #10 landed on 2026-12-12"),
+never as "current HEAD".
+
+**Scope:** text-only, 3 files, no binaries, no code changes. PR #12.

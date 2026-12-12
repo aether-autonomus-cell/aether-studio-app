@@ -19,8 +19,11 @@ cat docs/agent-memory/<agent>/WORKLOG.md  # R-xxx, newest last
 cat docs/agent-memory/<agent>/ASSETS.md   # Drive IDs
 ```
 
-Agar `origin/main` abhi bhi `88d2c6a` dikha raha ho, to iska matlab PR #10 abhi
-merge nahi hua — memory branch `arena/d24a37ca-aether-studio-app` pe hai.
+**Timeless check:** `git cat-file -e origin/main:docs/agent-memory/INDEX.md`.
+Agar ye fail ho to memory abhi `main` pe nahi hai — tab apni current branch
+(jaise `arena/d24a37ca-aether-studio-app`) dekho. PR #10 ye tree 2026-12-12 ko
+`main` pe laaya tha; uske baad ke commits HEAD ko aage le gaye honge, isliye
+kisi fixed hash par bharosa mat karo (R-010).
 
 ## Case B — workspace bilkul khaali, sirf GitHub pata hai
 

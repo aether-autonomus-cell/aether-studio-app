@@ -116,5 +116,9 @@ update it, and where the binaries actually are — not have to guess.
   can go stale. Re-verify with `get_file` when a restore matters.
 - An agent that skips the end-of-turn commit/push leaves the next agent reading
   stale state. The `R-xxx` number + "newest entry wins" rule limits the damage.
+- **Never hardcode a current HEAD hash in memory text** (R-010). The very next
+  commit makes it wrong. Verify by file existence instead:
+  `git cat-file -e origin/main:docs/agent-memory/INDEX.md`. Mention merge
+  commits only as history, never as "current HEAD".
 - Pushing does not delete local files. Cleaning the workspace needs an explicit
   user instruction; the standing preference so far is **"keep everything"**.
