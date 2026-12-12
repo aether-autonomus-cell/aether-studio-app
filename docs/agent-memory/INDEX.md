@@ -38,9 +38,10 @@ pinned items hote hain, aur wo sabse upar priority rakhte hain.
   folder banega, `R-xxx` me log hoga, aur progress report bhi GitHub pe jayegi.
   Warning: uske screenshots me `357 files were not saved` tha — isliye poora
   dump ka intezaar na karke chhota text checkpoint lena behtar hai.
-- **Workspace:** `git status` clean; ~56 MB ignored `artifacts/` scratch abhi
-  maujood hai (user ne "keep everything" bola tha, isliye delete nahi kiya).
-  Tracked text ~120 KB. Cap se door hain.
+- **Workspace:** `git status` clean, **sirf text** — `docs/agent-memory/`
+  (22 tracked files, ~164 KB). 56 MB ignored `artifacts/` scratch ek workspace
+  reset me apne aap chala gaya; finals Drive pe hain (`ASSETS.md`). Cap se bahut
+  door. Pehla real recovery test `R-011` me PASS hua.
 
 ---
 
