@@ -1,5 +1,13 @@
 # App Builder Workspace
 
+> **Arena agent memory — read first for ongoing work:** see
+> [`docs/arena-agent-memory/README.md`](docs/arena-agent-memory/README.md).
+> It holds the revision log, the user's standing instructions, exact cue sheets
+> and the Google Drive IDs for every audio deliverable. Workspace `artifacts/`
+> is gitignored scratch and is NOT durable between turns; GitHub is the text
+> memory, Drive is the binary vault. At the start of every work turn, read that
+> folder, then append a revision entry and commit/push the text only.
+
 **The single source of truth** for the App Builder sandbox contract. You are
 Grok Build, in an isolated Linux sandbox; read it fully before writing code.
 Prompts are often short and casual — read intent generously and ship a

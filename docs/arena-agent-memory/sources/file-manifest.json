@@ -1,0 +1,42 @@
+[
+  {
+    "path": "01-FIRST-BLOCK/MALAKOR-VOICE55.txt",
+    "sha256": "e77c4a23cf5ce9d1a97292d310c219dddf6eea0965340ba6b06cfeb51aeb5332",
+    "bytes": 1834
+  },
+  {
+    "path": "01-FIRST-BLOCK/NARRATOR-VOICE53.txt",
+    "sha256": "46b1d13e0f8b4c165a8ab103d27885703447c13ba49040b8ed92d0aa825e83a2",
+    "bytes": 1190
+  },
+  {
+    "path": "02-LATER-BLOCKS/KALA-VRITRA-VOICE58.txt",
+    "sha256": "28d73c430143a97f82d787e0c117bd060aac3a64c21c3027283612f86398406c",
+    "bytes": 5353
+  },
+  {
+    "path": "02-LATER-BLOCKS/RUDRA-VOICE54.txt",
+    "sha256": "d24bcbc4f4e2c81ea6ab1af70c78f50762e9113256692186b51c2b825ba2f772",
+    "bytes": 3456
+  },
+  {
+    "path": "ALL-191-STORY-ORDER.md",
+    "sha256": "e62dab32d678ee586be93dce1050adef0be073a71cbfaf40c90fa57a9a5e01c9",
+    "bytes": 20010
+  },
+  {
+    "path": "CUE-MAP.csv",
+    "sha256": "f2e3f5d9943744f6ba7644d5e2028a3fb830232fed9cf22e35fb6a6299e38435",
+    "bytes": 41401
+  },
+  {
+    "path": "OLD-VS-NEW-AUDIT129.json",
+    "sha256": "3becb821f9a2cec43981d477c58e0acbe94006bff8175065473ec2fd2ece98b8",
+    "bytes": 816
+  },
+  {
+    "path": "README-PEHLE-YEH-PADHO.md",
+    "sha256": "c7b0dc578f6d97b4390ebb3ef3c7b9019d9806e11dadf057ee762aed79b03c74",
+    "bytes": 2230
+  }
+]
