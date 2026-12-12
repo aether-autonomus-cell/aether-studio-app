@@ -135,3 +135,23 @@ User's words (cleaned up, meaning exact):
 about audio. From R-006 and especially R-008 onward, GitHub is explicitly the
 home for small tracked text memory — and still never for audio, images, WAVs,
 clips, ZIPs or datasets.
+
+---
+
+## Scope note (R-013): "GitHub mat chadhana jab tak na bolun" — condition poori
+
+User ne `hogya be` production ke dauran bola tha (bhav exact):
+
+> *"GitHub pe khatam hone ke baad mat chadhana — pahle drive wala sab karke
+> mujhe batana, phir main bolunga ki haan ab GitHub pe chadha do, tab karna."*
+> Aur aage: *"jab ho jaye to GitHub pe dalne se pahle drive wala kaam pura
+> karke mujhe dusare agent ko dene wali drive links de dena ... aur uske baad
+> tum GitHub wala kaam kar dena bhai! ok bhai maine le liya hogya be wala link."*
+
+**Rule:** audio/Drive deliverable ke saath GitHub memory update tabhi karna
+jab user **explicitly** bole. Production ke har turn me `git status` clean raha;
+koi commit/push/PR nahi. Drive complete + final report + handoff links dene ke
+baad user ne explicitly GitHub ka kaam karne ko bola → **R-013** me update kiya
+gaya. Ye koi naya "yaad rakhna hai" trigger nahi tha, isliye `P-002` nahi juda;
+`P-001` waise hi ACTIVE hai. Purana R-012 BLOCKED status R-013 se supersede.
+

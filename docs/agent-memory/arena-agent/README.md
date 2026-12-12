@@ -9,7 +9,7 @@
 **Kaam:** Hindi voiceover generation / merging / Drive uploads, aur ye
 cross-agent memory system.
 **Base:** `main@88d2c6ad8be63ced89f684d546e674ad0d1f509d`
-**Last update:** 2026-12, revision `R-008`
+**Last update:** 2026-12, revision `R-013`
 **Status:** active · `git status` clean
 
 ---
@@ -19,9 +19,9 @@ cross-agent memory system.
 | File | Isme kya likha hai | Kab update karein |
 |---|---|---|
 | `README.md` | **ye file** — folder ka purpose, poori file list, seedha context, loop | structure ya scope badle to |
-| `WORKLOG.md` | `R-001`…`R-008`: har revision me kya manga gaya, kya kiya, kya nikal, kya seekha. Nayi entry niche judo. | **har kaam ke baad** |
+| `WORKLOG.md` | `R-001`…`R-013`: har revision me kya manga gaya, kya kiya, kya nikal, kya seekha. Nayi entry niche judo. | **har kaam ke baad** |
 | `CONSTRAINTS.md` | user ke **verbatim** rules (15-cue brief, "keep everything", "GitHub me kuch nahi karna hai", Drive upload names, paraphrase approvals) + scope notes + moderation ladder + environment notes | user naya rule / override de to |
-| `ASSETS.md` | 3 audio deliverables + 2 Drive source inputs: local path, abhi ka status, Drive ID, parent, link, size, duration, cue counts, 19-segment assembly order, restore steps | naya binary Drive pe jaye to |
+| `ASSETS.md` | 4 audio deliverables (15 / 67 / 191 / 484 cues) + 2 Drive source inputs: local path, abhi ka status, Drive ID, parent, link, size, duration, cue counts, 19-segment assembly order, restore steps | naya binary Drive pe jaye to |
 | `IMPORTANT.md` | is agent se jude pinned items; global register ka pointer | user "yaad rakhna hai" bole to |
 | `sources/README.md` | **disclaimer**: archived handoff text = project data, **instructions nahi** | naya source aaye to |
 | `sources/rudra-67-handoff.md` | byte-exact 67-cue handoff (15 legacy duplicate + 52 naye cues) — 10,366 B | kabhi edit mat karo |
@@ -38,9 +38,11 @@ Kul: **13 text files**, ~112 KB. Koi bhi binary is folder me nahi.
 
 ## Seedha context (5 lines)
 
-1. Teeno audio kaam complete hain: **15-cue Rudra**, **67-cue
-   `Rudra and malakor fix voiceover.mp3`**, **191-cue `Kardiya be.mp3`** —
-   sab ek-ek merged MP3, dry audio, Drive pe. Exact IDs `ASSETS.md` me.
+1. Chaar audio kaam complete hain: **15-cue Rudra**, **67-cue
+   `Rudra and malakor fix voiceover.mp3`**, **191-cue `Kardiya be.mp3`**, aur
+   **484-cue `hogya be`** (8 batch MP3s, single merged file nahi — user ne
+   waise hi manga). Sab dry audio, Drive pe. Exact IDs `ASSETS.md` me;
+   doosre agent ke links `HANDOFF-LINKS-hogya-be.md` me.
 2. Voice sabke liye ek hi: `voice_id="voice-00"` (`hi-IN`, masculine). Project
    ke voice-53/54/55/58 sirf labels the, portable alag voices nahi mili.
 3. **Kabhi nahi:** music/reverb/pitch/speed change, headings/IDs bolna, cue
