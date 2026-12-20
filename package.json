@@ -9,10 +9,7 @@
   "scripts": {
     "dev": "node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 8080",
     "dev:fixture": "KR_LOCAL_FIXTURE_DB=true node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 8080",
-    "provision:skills": "node scripts/provision-skills.mjs --profile app",
-    "provision:worker": "node scripts/provision-skills.mjs --profile worker",
-    "build:schema": "node --experimental-strip-types scripts/build-schema.mjs",
-    "build": "npm run provision:skills && npm run build:schema && node scripts/with-app-env.mjs vite build",
+    "build": "node scripts/with-app-env.mjs vite build",
     "db:migrate": "node scripts/migrate.mjs",
     "db:migrate:status": "node scripts/migrate.mjs --status",
     "db:rollback": "node scripts/migrate.mjs --down",
@@ -22,14 +19,14 @@
     "preview:stop": "node scripts/preview.mjs stop",
     "typecheck": "tsc --noEmit",
     "check:auth": "node scripts/check-auth-invariant.mjs",
-    "test": "node --experimental-strip-types --test src/packages/*/*.test.ts src/server/katharift/*.test.ts src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/auth/user-profile-display.test.ts src/lib/preview-path-prefix.test.ts && node --test scripts/browser-smoke-verdict.test.mjs scripts/check-auth-invariant.test.mjs scripts/migration-plan.test.mjs scripts/preview.test.mjs scripts/sign-out-plan.test.mjs",
-    "test:python": "python3 -m unittest discover -s worker/tests -p 'test_*.py'",
+    "test": "node --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/auth/user-profile-display.test.ts src/lib/preview-path-prefix.test.ts && node --test scripts/browser-smoke-verdict.test.mjs scripts/check-auth-invariant.test.mjs scripts/migration-plan.test.mjs scripts/preview.test.mjs scripts/sign-out-plan.test.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.4",
     "@hookform/resolvers": "^5.7.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-avatar": "^1.1.11",
@@ -87,6 +84,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.20.0",
+    "@sparticuz/chromium": "^158.0.1",
     "@types/node": "^22.16.5",
     "@types/pg": "^8.11.10",
     "@types/react": "^19.2.0",

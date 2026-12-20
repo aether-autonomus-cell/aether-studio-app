@@ -1,24 +1,24 @@
-# Aether Studio v2.0
+# Katharift
 
-**Pure 2D Code-to-Video & Dual-Language Story Studio** (Hindi `hi-IN-MadhurNeural` + English `en-US-ChristopherNeural`) for Vercel + Interactive Google Colab.
+A video studio inspired by cinematic camera-control workflows. The **instant** engine draws procedural scenes in the browser and records WebM; it is not a generative AI model and does not replicate Higgsfield's proprietary models. The optional **Colab** notebook runs an open-source text-to-video model, subject to Google Colab GPU availability, quotas, model licensing and hardware limits. Quality and settings are not equivalent to a commercial service.
 
-## Architecture Highlights
+## Run locally
 
-- **Zero-Setup Day-1 Default (Mode A)**: Projects, revisions, and render history persist locally in Browser IndexedDB. Export `aether_job.json` and run directly in Colab with zero database or server secrets required.
-- **Optional Cloud Queue & OAuth (Mode B)**: Automatically activates when `DATABASE_URL` and Google OAuth credentials are configured on Vercel.
-- **4-Tab Mobile-First Shell**:
-  1. **Story**: Up to 30,000-character story input, paired Hindi/English scene-locked narration, keyless AI failover (`Pollinations` → `Colab LLM` → `Local Deterministic`), 21-Hook Generator, Title + 2D Coded Thumbnail Packager, and 9:16 Shorts Extractor.
-  2. **2D Code & Live Preview**: Structured `SceneGraphV1` editor + Isolated Custom 2D Code Mode (`Canvas 2D`, `SVG`, deterministic `p5.js` `noLoop()`) rendered inside a strict-CSP `<iframe sandbox="allow-scripts">` over a nonce-validated `MessageChannel` with bundled Latin + Devanagari fonts.
-  3. **Colab Render**: Compact 20-line Colab bootstrapper (`colab_worker.py` + `worker/*`), cumulative 48 kHz PCM frame timing (zero audio drift), isolated Playwright PNG-to-FFmpeg pipe, segmented rendering up to 600s / 120 scenes, sidechain BGM ducking, and Google Drive auto-save.
-  4. **Direct Publish**: Dual-channel Hindi + English YouTube metadata matrix, SHA-256 bound Publish Manifest, resumable Colab YouTube uploader with Drive checkpoints, and direct Google Drive delivery.
-
-## Local Development & Verification
-
-```bash
+```sh
 npm install
-npm run typecheck
-npm run lint
-npm test
-npm run build
-python3 -m py_compile colab_worker.py worker/*.py
+npm run dev:fixture
 ```
+
+Open http://localhost:8080. Fixture mode uses an ephemeral local database: queue data is lost on restart. Create a prompt in Studio, select camera and director settings, then Generate. Videos are saved in the browser's local gallery and can be downloaded. Browser MediaRecorder support and local storage capacity are required.
+
+## Colab workflow
+
+In Studio → GPU Cloud download the job JSON and notebook; upload the notebook to Google Colab, select a GPU and run its cells. Upload the job JSON when prompted, download the resulting MP4 and import it into Gallery. The notebook uses Wan 2.1 T2V 1.3B; generation defaults to approximately three seconds and does not honor every Studio setting. GPU access is not guaranteed, and this pipeline has not been tested on every Colab runtime.
+
+## MCP and database
+
+**MCP and the agent queue are disabled** until authentication and authorization are implemented and tested. `/api/mcp` and `/api/generations` return 503; no agent queue polling or rendering occurs. Do not treat these endpoints as usable or expose old unauthenticated versions publicly.
+
+The Colab GPU path is **untested**, including model installation and inference. Google controls free GPU availability and quotas. The browser WebM renderer is synthetic procedural animation, not generative AI.
+
+For future persistent installations configure `DATABASE_URL` with a PostgreSQL database and run `npm run db:migrate`. Fixture mode uses an ephemeral local database. `npm run build`, `npm test`, `npm run typecheck`, and `npm run lint` run the usual checks.
