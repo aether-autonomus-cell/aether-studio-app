@@ -40,8 +40,25 @@ jobs:
       - name: Unit, auth & migration tests
         run: npm test
 
-      - name: Auth invariant
-        run: npm run check:auth
+      - name: Auth invariant against live dev server
+        run: |
+          npm run dev > /tmp/katharift-ci-dev.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:8080/__app-env >/dev/null; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            cat /tmp/katharift-ci-dev.log
+            exit 1
+          fi
+          npm run check:auth
 
       - name: Production build (no DB migration side effects)
         run: npm run build
