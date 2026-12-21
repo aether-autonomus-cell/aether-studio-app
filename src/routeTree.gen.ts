@@ -10,24 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudioRouteImport } from './routes/studio'
+import { Route as ApiGenerationsRouteImport } from './routes/api/generations'
+import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ApiKrAuthStatusRouteImport } from './routes/api/kr/auth-status'
-import { Route as ApiKrConnectionsRouteImport } from './routes/api/kr/connections'
-import { Route as ApiKrExportsRouteImport } from './routes/api/kr/exports'
-import { Route as ApiKrSettingsRouteImport } from './routes/api/kr/settings'
-import { Route as ApiKrWorkspaceRouteImport } from './routes/api/kr/workspace'
-import { Route as ApiKrJobsConfirmRouteImport } from './routes/api/kr/jobs/confirm'
-import { Route as ApiKrJobsPairRouteImport } from './routes/api/kr/jobs/pair'
-import { Route as ApiKrSkillsRunRouteImport } from './routes/api/kr/skills/run'
-import { Route as ApiKrStoryPatchRouteImport } from './routes/api/kr/story/patch'
-import { Route as ApiKrStoryProposeRouteImport } from './routes/api/kr/story/propose'
-import { Route as ApiKrTimelineEditRouteImport } from './routes/api/kr/timeline/edit'
-import { Route as ApiKrWorkerCheckpointRouteImport } from './routes/api/kr/worker/checkpoint'
-import { Route as ApiKrWorkerClaimRouteImport } from './routes/api/kr/worker/claim'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGenerationsRoute = ApiGenerationsRouteImport.update({
+  id: '/api/generations',
+  path: '/api/generations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -35,194 +40,49 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiKrAuthStatusRoute = ApiKrAuthStatusRouteImport.update({
-  id: '/api/kr/auth-status',
-  path: '/api/kr/auth-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrConnectionsRoute = ApiKrConnectionsRouteImport.update({
-  id: '/api/kr/connections',
-  path: '/api/kr/connections',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrExportsRoute = ApiKrExportsRouteImport.update({
-  id: '/api/kr/exports',
-  path: '/api/kr/exports',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrSettingsRoute = ApiKrSettingsRouteImport.update({
-  id: '/api/kr/settings',
-  path: '/api/kr/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrWorkspaceRoute = ApiKrWorkspaceRouteImport.update({
-  id: '/api/kr/workspace',
-  path: '/api/kr/workspace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrJobsConfirmRoute = ApiKrJobsConfirmRouteImport.update({
-  id: '/api/kr/jobs/confirm',
-  path: '/api/kr/jobs/confirm',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrJobsPairRoute = ApiKrJobsPairRouteImport.update({
-  id: '/api/kr/jobs/pair',
-  path: '/api/kr/jobs/pair',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrSkillsRunRoute = ApiKrSkillsRunRouteImport.update({
-  id: '/api/kr/skills/run',
-  path: '/api/kr/skills/run',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrStoryPatchRoute = ApiKrStoryPatchRouteImport.update({
-  id: '/api/kr/story/patch',
-  path: '/api/kr/story/patch',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrStoryProposeRoute = ApiKrStoryProposeRouteImport.update({
-  id: '/api/kr/story/propose',
-  path: '/api/kr/story/propose',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrTimelineEditRoute = ApiKrTimelineEditRouteImport.update({
-  id: '/api/kr/timeline/edit',
-  path: '/api/kr/timeline/edit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrWorkerCheckpointRoute = ApiKrWorkerCheckpointRouteImport.update({
-  id: '/api/kr/worker/checkpoint',
-  path: '/api/kr/worker/checkpoint',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiKrWorkerClaimRoute = ApiKrWorkerClaimRouteImport.update({
-  id: '/api/kr/worker/claim',
-  path: '/api/kr/worker/claim',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/studio': typeof StudioRoute
+  '/api/generations': typeof ApiGenerationsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/kr/auth-status': typeof ApiKrAuthStatusRoute
-  '/api/kr/connections': typeof ApiKrConnectionsRoute
-  '/api/kr/exports': typeof ApiKrExportsRoute
-  '/api/kr/settings': typeof ApiKrSettingsRoute
-  '/api/kr/workspace': typeof ApiKrWorkspaceRoute
-  '/api/kr/jobs/confirm': typeof ApiKrJobsConfirmRoute
-  '/api/kr/jobs/pair': typeof ApiKrJobsPairRoute
-  '/api/kr/skills/run': typeof ApiKrSkillsRunRoute
-  '/api/kr/story/patch': typeof ApiKrStoryPatchRoute
-  '/api/kr/story/propose': typeof ApiKrStoryProposeRoute
-  '/api/kr/timeline/edit': typeof ApiKrTimelineEditRoute
-  '/api/kr/worker/checkpoint': typeof ApiKrWorkerCheckpointRoute
-  '/api/kr/worker/claim': typeof ApiKrWorkerClaimRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/studio': typeof StudioRoute
+  '/api/generations': typeof ApiGenerationsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/kr/auth-status': typeof ApiKrAuthStatusRoute
-  '/api/kr/connections': typeof ApiKrConnectionsRoute
-  '/api/kr/exports': typeof ApiKrExportsRoute
-  '/api/kr/settings': typeof ApiKrSettingsRoute
-  '/api/kr/workspace': typeof ApiKrWorkspaceRoute
-  '/api/kr/jobs/confirm': typeof ApiKrJobsConfirmRoute
-  '/api/kr/jobs/pair': typeof ApiKrJobsPairRoute
-  '/api/kr/skills/run': typeof ApiKrSkillsRunRoute
-  '/api/kr/story/patch': typeof ApiKrStoryPatchRoute
-  '/api/kr/story/propose': typeof ApiKrStoryProposeRoute
-  '/api/kr/timeline/edit': typeof ApiKrTimelineEditRoute
-  '/api/kr/worker/checkpoint': typeof ApiKrWorkerCheckpointRoute
-  '/api/kr/worker/claim': typeof ApiKrWorkerClaimRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/studio': typeof StudioRoute
+  '/api/generations': typeof ApiGenerationsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/kr/auth-status': typeof ApiKrAuthStatusRoute
-  '/api/kr/connections': typeof ApiKrConnectionsRoute
-  '/api/kr/exports': typeof ApiKrExportsRoute
-  '/api/kr/settings': typeof ApiKrSettingsRoute
-  '/api/kr/workspace': typeof ApiKrWorkspaceRoute
-  '/api/kr/jobs/confirm': typeof ApiKrJobsConfirmRoute
-  '/api/kr/jobs/pair': typeof ApiKrJobsPairRoute
-  '/api/kr/skills/run': typeof ApiKrSkillsRunRoute
-  '/api/kr/story/patch': typeof ApiKrStoryPatchRoute
-  '/api/kr/story/propose': typeof ApiKrStoryProposeRoute
-  '/api/kr/timeline/edit': typeof ApiKrTimelineEditRoute
-  '/api/kr/worker/checkpoint': typeof ApiKrWorkerCheckpointRoute
-  '/api/kr/worker/claim': typeof ApiKrWorkerClaimRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/api/auth/$'
-    | '/api/kr/auth-status'
-    | '/api/kr/connections'
-    | '/api/kr/exports'
-    | '/api/kr/settings'
-    | '/api/kr/workspace'
-    | '/api/kr/jobs/confirm'
-    | '/api/kr/jobs/pair'
-    | '/api/kr/skills/run'
-    | '/api/kr/story/patch'
-    | '/api/kr/story/propose'
-    | '/api/kr/timeline/edit'
-    | '/api/kr/worker/checkpoint'
-    | '/api/kr/worker/claim'
+  fullPaths: '/' | '/studio' | '/api/generations' | '/api/mcp' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/api/auth/$'
-    | '/api/kr/auth-status'
-    | '/api/kr/connections'
-    | '/api/kr/exports'
-    | '/api/kr/settings'
-    | '/api/kr/workspace'
-    | '/api/kr/jobs/confirm'
-    | '/api/kr/jobs/pair'
-    | '/api/kr/skills/run'
-    | '/api/kr/story/patch'
-    | '/api/kr/story/propose'
-    | '/api/kr/timeline/edit'
-    | '/api/kr/worker/checkpoint'
-    | '/api/kr/worker/claim'
+  to: '/' | '/studio' | '/api/generations' | '/api/mcp' | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/studio'
+    | '/api/generations'
+    | '/api/mcp'
     | '/api/auth/$'
-    | '/api/kr/auth-status'
-    | '/api/kr/connections'
-    | '/api/kr/exports'
-    | '/api/kr/settings'
-    | '/api/kr/workspace'
-    | '/api/kr/jobs/confirm'
-    | '/api/kr/jobs/pair'
-    | '/api/kr/skills/run'
-    | '/api/kr/story/patch'
-    | '/api/kr/story/propose'
-    | '/api/kr/timeline/edit'
-    | '/api/kr/worker/checkpoint'
-    | '/api/kr/worker/claim'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StudioRoute: typeof StudioRoute
+  ApiGenerationsRoute: typeof ApiGenerationsRoute
+  ApiMcpRoute: typeof ApiMcpRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiKrAuthStatusRoute: typeof ApiKrAuthStatusRoute
-  ApiKrConnectionsRoute: typeof ApiKrConnectionsRoute
-  ApiKrExportsRoute: typeof ApiKrExportsRoute
-  ApiKrSettingsRoute: typeof ApiKrSettingsRoute
-  ApiKrWorkspaceRoute: typeof ApiKrWorkspaceRoute
-  ApiKrJobsConfirmRoute: typeof ApiKrJobsConfirmRoute
-  ApiKrJobsPairRoute: typeof ApiKrJobsPairRoute
-  ApiKrSkillsRunRoute: typeof ApiKrSkillsRunRoute
-  ApiKrStoryPatchRoute: typeof ApiKrStoryPatchRoute
-  ApiKrStoryProposeRoute: typeof ApiKrStoryProposeRoute
-  ApiKrTimelineEditRoute: typeof ApiKrTimelineEditRoute
-  ApiKrWorkerCheckpointRoute: typeof ApiKrWorkerCheckpointRoute
-  ApiKrWorkerClaimRoute: typeof ApiKrWorkerClaimRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -234,6 +94,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/generations': {
+      id: '/api/generations'
+      path: '/api/generations'
+      fullPath: '/api/generations'
+      preLoaderRoute: typeof ApiGenerationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -241,116 +122,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/kr/auth-status': {
-      id: '/api/kr/auth-status'
-      path: '/api/kr/auth-status'
-      fullPath: '/api/kr/auth-status'
-      preLoaderRoute: typeof ApiKrAuthStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/connections': {
-      id: '/api/kr/connections'
-      path: '/api/kr/connections'
-      fullPath: '/api/kr/connections'
-      preLoaderRoute: typeof ApiKrConnectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/exports': {
-      id: '/api/kr/exports'
-      path: '/api/kr/exports'
-      fullPath: '/api/kr/exports'
-      preLoaderRoute: typeof ApiKrExportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/settings': {
-      id: '/api/kr/settings'
-      path: '/api/kr/settings'
-      fullPath: '/api/kr/settings'
-      preLoaderRoute: typeof ApiKrSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/workspace': {
-      id: '/api/kr/workspace'
-      path: '/api/kr/workspace'
-      fullPath: '/api/kr/workspace'
-      preLoaderRoute: typeof ApiKrWorkspaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/jobs/confirm': {
-      id: '/api/kr/jobs/confirm'
-      path: '/api/kr/jobs/confirm'
-      fullPath: '/api/kr/jobs/confirm'
-      preLoaderRoute: typeof ApiKrJobsConfirmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/jobs/pair': {
-      id: '/api/kr/jobs/pair'
-      path: '/api/kr/jobs/pair'
-      fullPath: '/api/kr/jobs/pair'
-      preLoaderRoute: typeof ApiKrJobsPairRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/skills/run': {
-      id: '/api/kr/skills/run'
-      path: '/api/kr/skills/run'
-      fullPath: '/api/kr/skills/run'
-      preLoaderRoute: typeof ApiKrSkillsRunRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/story/patch': {
-      id: '/api/kr/story/patch'
-      path: '/api/kr/story/patch'
-      fullPath: '/api/kr/story/patch'
-      preLoaderRoute: typeof ApiKrStoryPatchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/story/propose': {
-      id: '/api/kr/story/propose'
-      path: '/api/kr/story/propose'
-      fullPath: '/api/kr/story/propose'
-      preLoaderRoute: typeof ApiKrStoryProposeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/timeline/edit': {
-      id: '/api/kr/timeline/edit'
-      path: '/api/kr/timeline/edit'
-      fullPath: '/api/kr/timeline/edit'
-      preLoaderRoute: typeof ApiKrTimelineEditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/worker/checkpoint': {
-      id: '/api/kr/worker/checkpoint'
-      path: '/api/kr/worker/checkpoint'
-      fullPath: '/api/kr/worker/checkpoint'
-      preLoaderRoute: typeof ApiKrWorkerCheckpointRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/kr/worker/claim': {
-      id: '/api/kr/worker/claim'
-      path: '/api/kr/worker/claim'
-      fullPath: '/api/kr/worker/claim'
-      preLoaderRoute: typeof ApiKrWorkerClaimRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StudioRoute: StudioRoute,
+  ApiGenerationsRoute: ApiGenerationsRoute,
+  ApiMcpRoute: ApiMcpRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  ApiKrAuthStatusRoute: ApiKrAuthStatusRoute,
-  ApiKrConnectionsRoute: ApiKrConnectionsRoute,
-  ApiKrExportsRoute: ApiKrExportsRoute,
-  ApiKrSettingsRoute: ApiKrSettingsRoute,
-  ApiKrWorkspaceRoute: ApiKrWorkspaceRoute,
-  ApiKrJobsConfirmRoute: ApiKrJobsConfirmRoute,
-  ApiKrJobsPairRoute: ApiKrJobsPairRoute,
-  ApiKrSkillsRunRoute: ApiKrSkillsRunRoute,
-  ApiKrStoryPatchRoute: ApiKrStoryPatchRoute,
-  ApiKrStoryProposeRoute: ApiKrStoryProposeRoute,
-  ApiKrTimelineEditRoute: ApiKrTimelineEditRoute,
-  ApiKrWorkerCheckpointRoute: ApiKrWorkerCheckpointRoute,
-  ApiKrWorkerClaimRoute: ApiKrWorkerClaimRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

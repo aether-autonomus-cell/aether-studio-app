@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "KathaRift Studio — Bilingual Hindi + English illustrated anime story studio, non-destructive 24fps editor, and zero-spend Colab GPU production.",
+          "KathaRift — free AI video studio with 14 camera moves, a full Director's Panel, instant browser rendering, a free Colab GPU pipeline and an MCP endpoint for agents.",
       },
     ],
     links: [
