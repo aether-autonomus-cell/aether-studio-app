@@ -1,6 +1,6 @@
 /**
  * Generation queue repository — unowned rows shared between MCP agents and
- * the studio UI (see migrations/0002_katharift.sql for the schema contract).
+ * the studio UI (see migrations/0003_katharift_generations.sql for the schema contract).
  */
 import { getSql } from "../../lib/db.ts";
 import {

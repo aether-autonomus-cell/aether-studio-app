@@ -86,16 +86,18 @@ async function auditPage(url, viewport, shotName, label) {
   await page.close();
 }
 
-// ————— studio: agent queue auto-render + manual generate —————
+// ————— studio: manual generate and disabled agent endpoints —————
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await watch(page, "studio");
   const resp = await page.goto(base + "/studio", { waitUntil: "domcontentloaded", timeout: 45000 });
   check("studio status 200", (resp?.status() ?? 0) === 200, `got ${resp?.status()}`);
+  const disclosure = await page.locator("body").innerText();
+  check("incomplete feature disclosures", ["Incomplete preview", "synthetic", "untested", "disabled", "Automatic model fallback"].every((text) => disclosure.includes(text)));
   await page.waitForTimeout(2500);
   await page.screenshot({ path: join(outDir, "studio-idle.png") });
 
-  // The MCP job queued earlier should be rendering into the gallery automatically.
+  // Confirm that the engine status is visible.
   let agentRendered = false;
   try {
     await page.waitForFunction(
@@ -126,7 +128,7 @@ async function auditPage(url, viewport, shotName, label) {
   const dl = page.locator("button", { hasText: "Download" }).first();
   check("download button visible", await dl.isVisible().catch(() => false));
 
-  // Gallery tab shows items (agent job + ours).
+  // Gallery tab shows the manual render.
   await page.locator("button", { hasText: "Gallery" }).first().click();
   await page.waitForTimeout(1500);
   const galleryText = await page.locator("body").innerText();
@@ -135,7 +137,7 @@ async function auditPage(url, viewport, shotName, label) {
   check("gallery has items", items >= 1, `count=${items}`);
   await page.screenshot({ path: join(outDir, "studio-gallery.png") });
 
-  // Connect tab renders endpoint.
+  // Connect tab explains the disabled endpoint.
   await page.locator("button", { hasText: "Connect" }).first().click();
   await page.waitForTimeout(800);
   const connectText = await page.locator("body").innerText();

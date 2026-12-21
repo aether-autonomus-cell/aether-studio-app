@@ -111,6 +111,10 @@ export function StudioApp() {
       </header>
 
       <main className="flex-1 mx-auto w-full max-w-[1440px] px-3 sm:px-4 py-4">
+        <aside className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-100" role="status">
+          Incomplete preview: browser WebM synthetic procedural animation hai, AI video nahi. Colab GPU path untested hai;
+          MCP aur agent queue disabled hain. Automatic model fallback implement nahi hua — model manually select karein.
+        </aside>
         {tab === "create" && <CreateTab />}
         {tab === "gallery" && <GalleryTab queue={queue} />}
         {tab === "gpu" && <GpuTab queue={queue} />}
@@ -118,7 +122,7 @@ export function StudioApp() {
       </main>
 
       <footer className="border-t border-[var(--kr-border)] py-4 text-center text-xs text-[var(--kr-muted)]">
-        KathaRift Studio · free forever · instant browser render + open-source Colab GPU
+        Katharift Studio · incomplete preview · synthetic browser render + untested Colab notebook
       </footer>
     </div>
   );

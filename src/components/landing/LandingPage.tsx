@@ -162,8 +162,7 @@ export function LandingPage() {
             </span>
           </h1>
           <p className="mt-4 text-sm sm:text-lg text-[var(--kr-muted)] max-w-2xl mx-auto leading-relaxed">
-            14 camera moves, poora Director's Panel, aur do free render engines — instant browser render +
-            Colab notebook. Browser WebM synthetic hai; Colab GPU path abhi untested hai aur limits apply hain.
+            Incomplete preview: browser WebM synthetic procedural animation hai, AI video nahi. Colab GPU path untested hai, MCP disabled hai, aur automatic model fallback implement nahi hua.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -176,7 +175,7 @@ export function LandingPage() {
               href="#mcp"
               className="kr-tap px-6 py-3.5 rounded-xl text-base font-medium border border-[var(--kr-border)] hover:border-[var(--kr-violet-soft)] transition-colors flex items-center gap-2"
             >
-              <Bot size={16} /> Connect your agent
+              <Bot size={16} /> MCP status — disabled
             </a>
           </div>
 

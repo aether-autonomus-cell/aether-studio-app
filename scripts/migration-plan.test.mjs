@@ -172,8 +172,11 @@ test("phone-friendly neon_bootstrap_v1_1.sql is idempotent and compatible with m
     const applied = migRows.rows.map((r) => r.name);
     assert.deepEqual(applied, ["0001_auth.sql", "0002_katharift.sql"]);
 
-    // Verify scripts/migrate.mjs sees 0 pending migrations afterwards
-    assert.deepEqual(pendingMigrations(readdirSync(join(root, "migrations")), applied), []);
+    // The old bootstrap records 0002; the new generation schema must remain pending.
+    assert.deepEqual(
+      pendingMigrations(readdirSync(join(root, "migrations")), applied).map((m) => m.name),
+      ["0003_katharift_generations.sql"],
+    );
 
     // Verify both Better Auth tables and KathaRift tables exist
     const tableRows = await pg.query(
@@ -204,4 +207,45 @@ test("phone-friendly neon_bootstrap_v1_1.sql is idempotent and compatible with m
   } finally {
     await pg.close();
   }
+});
+
+
+test("0003 upgrades existing 0002 installations and rolls back only its own table", async () => {
+  const { PGlite } = await import("@electric-sql/pglite");
+  const root = projectRoot();
+  const up = readFileSync(join(root, "migrations/0003_katharift_generations.sql"), "utf8");
+  const down = readFileSync(join(root, "migrations/down/0003_katharift_generations.down.sql"), "utf8");
+  const pg = new PGlite();
+  await pg.waitReady;
+  try {
+    await pg.exec(readFileSync(join(root, "docs/sql/neon_bootstrap_v1_1.sql"), "utf8"));
+    await pg.exec("INSERT INTO kr_projects (project_id, user_id, title, logline) VALUES ('p1', 'u1', 'Keep me', 'Original data')");
+    const applied = (await pg.query("SELECT name FROM _migrations")).rows.map((r) => r.name);
+    assert.deepEqual(pendingMigrations(readdirSync(join(root, "migrations")), applied).map((m) => m.name), ["0003_katharift_generations.sql"]);
+    await pg.exec(up);
+    await pg.exec(up); // idempotent
+    await pg.exec("INSERT INTO katharift_generations (generation_id, source, status, kind, prompt) VALUES ('g1', 'studio', 'queued', 'video', 'test')");
+    assert.equal((await pg.query("SELECT count(*)::int AS count FROM katharift_generations")).rows[0].count, 1);
+    await pg.exec(down);
+    assert.equal((await pg.query("SELECT to_regclass('public.katharift_generations') AS name")).rows[0].name, null);
+    assert.equal((await pg.query("SELECT title FROM kr_projects WHERE project_id = 'p1'")).rows[0].title, "Keep me");
+    for (const table of ["user", "session", "kr_story_revisions", "kr_jobs"]) {
+      assert.ok((await pg.query("SELECT to_regclass($1) AS name", [`public."${table}"`])).rows[0].name, `${table} must survive rollback`);
+    }
+  } finally { await pg.close(); }
+});
+
+test("fresh installation applies original 0002 and new 0003 in order", async () => {
+  const { PGlite } = await import("@electric-sql/pglite");
+  const root = projectRoot();
+  const pg = new PGlite();
+  await pg.waitReady;
+  try {
+    const migrations = pendingMigrations(readdirSync(join(root, "migrations")), []);
+    assert.deepEqual(migrations.map((m) => m.name), ["0002_katharift.sql", "0003_katharift_generations.sql"]);
+    for (const migration of migrations) await pg.exec(readFileSync(join(root, "migrations", migration.name), "utf8"));
+    for (const table of ["kr_projects", "katharift_generations"]) {
+      assert.ok((await pg.query("SELECT to_regclass($1) AS name", [`public.${table}`])).rows[0].name);
+    }
+  } finally { await pg.close(); }
 });
